@@ -1,4 +1,4 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -105,6 +105,18 @@ height:100svh;
 overflow:hidden;
 }
 
+#env #cover{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:contain;
+display:block;
+z-index:1;
+opacity:1;
+transition:opacity .25s ease;
+}
+
 #env video{
 position:absolute;
 inset:0;
@@ -112,6 +124,18 @@ width:100%;
 height:100%;
 object-fit:contain;
 display:block;
+z-index:2;
+opacity:0;
+transition:opacity .25s ease;
+}
+
+#env.play #cover{
+opacity:0;
+pointer-events:none;
+}
+
+#env.play video{
+opacity:1;
 }
 
 #env .lab{
@@ -637,6 +661,7 @@ clip-path:inset(0 0 0 0);
 
 <div id="env" role="button" tabindex="0" aria-label="Tap to Open invitation">
 <div class="bx">
+<img id="cover" src="envelope-cover.jpg" alt="Closed wedding envelope">
 <video id="iv" src="IMG_0385.mp4" muted playsinline preload="auto"></video>
 <div class="lab">Tap to Open invitation</div>
 </div>
@@ -1213,4 +1238,4 @@ e.innerHTML=(l==='it'&&T.it[k])?T.it[k]:EN[k];
 </script>
 
 </body>
-</html>
+</html> 
