@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b58a3d">
+<title>Ali &amp; Hanin Wedding</title>
+<meta property="og:title" content="Ali &amp; Hanin Wedding">
+<meta name="twitter:title" content="Ali &amp; Hanin Wedding">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#f0e3c8;
+--ink:#59452d;
+--soft:#8b704c;
+--gold:#b58a3d;
+--line:#c6a96f;
+--olive:#a47a32;
+--paper:#f4ead5;
+--bar:#f0e3c8;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:300 15px/1.7 Jost,system-ui,sans-serif;
+text-align:center;
+}
+
+#pg{display:none}
+
+main{
+min-height:100svh;
+max-width:430px;
+margin:0 auto;
+position:relative;
+overflow:hidden;
+background-color:#f0e3c8;
+background-image:url("images/wedding-bg.jpg");
+background-size:100% auto;
+background-position:center top;
+background-repeat:repeat-y;
+}
+
+h1,h2,h3{
+font-family:Cinzel,Georgia,serif;
+font-weight:400;
+margin:0;
+}
+
+.lab{
+font-size:10.5px;
+letter-spacing:.3em;
+color:var(--soft);
+text-transform:uppercase;
+line-height:2;
+}
+
+.h2{
+font-size:30px;
+letter-spacing:.06em;
+margin:6px 0;
+}
+
+section{
+position:relative;
+padding:64px 26px;
+}
+
+/* envelope video */
+
+body.lock{
+overflow:hidden;
+height:100svh;
+}
+
+#env{
+position:fixed;
+inset:0;
+z-index:60;
+cursor:pointer;
+background:#000;
+display:grid;
+place-items:center;
+transition:opacity .9s ease,visibility 0s .9s;
+}
+
+#env.open{
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+}
+
+#env .bx{
+position:relative;
+width:100vw;
+height:100svh;
+overflow:hidden;
+}
+
+#env video{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:contain;
+display:block;
+}
+
+#env .lab{
+position:absolute;
+bottom:9%;
+left:0;
+right:0;
+font-size:13px;
+font-weight:700;
+letter-spacing:.28em;
+color:#331018;
+text-shadow:0 1px 3px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9);
+text-transform:uppercase;
+animation:pl 2.2s ease-in-out infinite;
+transition:opacity .4s;
+}
+
+#after-video{
+position:relative;
+width:100%;
+min-height:100svh;
+display:grid;
+place-items:center;
+background:#f7f4eb;
+opacity:0;
+visibility:hidden;
+transition:opacity .5s ease,visibility 0s .5s;
+}
+
+#after-video.show{
+opacity:1;
+visibility:visible;
+transition:opacity .5s ease;
+}
+
+#after-video img{
+width:100%;
+max-width:430px;
+height:100svh;
+object-fit:contain;
+display:block;
+}
+
+#env.play .lab{
+opacity:0;
+animation:none;
+}
+
+@keyframes pl{
+50%{opacity:.4}
+}
+
+/* hero */
+
+.hero{
+min-height:calc(100svh - 90px);
+padding:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.story-hero{
+min-height:0;
+justify-content:flex-start;
+background:#fffefa;
+}
+
+.story-hero #gar,
+.story-hero #tbl{
+display:none;
+}
+
+.story-hero #ht{
+width:100%;
+margin-top:0;
+justify-content:center;
+gap:0;
+padding:48px 14px 0;
+color:#554738;
+font-family:Jost,Arial,sans-serif;
+}
+
+.story-line{
+margin:0;
+font-size:clamp(19px,5.6vw,42px);
+font-weight:300;
+letter-spacing:.035em;
+line-height:1.16;
+opacity:0;
+transform:translateY(12px);
+transition:opacity .65s ease,transform .65s ease;
+}
+
+.story-line--date{
+font-size:clamp(27px,7vw,52px);
+line-height:1.1;
+}
+
+.story-line--space{
+margin-top:clamp(24px,7.5vw,58px);
+}
+
+.story-copy.is-visible .story-line{
+opacity:1;
+transform:translateY(0);
+}
+
+.story-copy.is-visible .story-line:nth-child(2){transition-delay:.3s}
+.story-copy.is-visible .story-line:nth-child(3){transition-delay:.6s}
+.story-copy.is-visible .story-line:nth-child(4){transition-delay:.9s}
+.story-copy.is-visible .story-line:nth-child(5){transition-delay:1.2s}
+.story-copy.is-visible .story-line:nth-child(6){transition-delay:1.5s}
+
+.story-art{
+width:min(100%,430px);
+aspect-ratio:768 / 801;
+overflow:hidden;
+margin:clamp(20px,6vw,46px) auto 0;
+}
+
+.story-art img{
+display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center bottom;
+}
+
+#ht{
+display:flex;
+flex-direction:column;
+align-items:center;
+margin-top:-34px;
+will-change:transform,opacity;
+}
+
+.lang{
+position:absolute;
+top:20px;
+right:16px;
+z-index:5;
+display:flex;
+align-items:center;
+gap:6px;
+font-size:11px;
+letter-spacing:.15em;
+color:var(--soft);
+}
+
+.lang select{
+appearance:none;
+border:0;
+background:transparent;
+color:inherit;
+font:inherit;
+letter-spacing:inherit;
+cursor:pointer;
+padding:2px 4px;
+}
+
+.fl{
+width:15px;
+height:10px;
+display:inline-block;
+border-radius:1px;
+background:linear-gradient(#c8102e,#c8102e) center/100% 20% no-repeat,
+linear-gradient(#c8102e,#c8102e) center/14% 100% no-repeat,
+linear-gradient(#fff,#fff) center/100% 40% no-repeat,
+linear-gradient(#fff,#fff) center/30% 100% no-repeat,#012169;
+}
+
+.fl.it{
+background:linear-gradient(90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%);
+}
+
+#gar{
+width:100%;
+height:150px;
+display:block;
+margin-top:0;
+}
+
+.chand{width:92px}
+
+.hero .lab{
+margin-top:30px;
+letter-spacing:.32em;
+}
+
+.nm{
+font:400 25px/1.5 Cinzel,serif;
+letter-spacing:.2em;
+margin:18px 0 0;
+color:var(--ink);
+}
+
+.amp{
+font:400 18px Cinzel,serif;
+color:var(--gold);
+margin:2px 0;
+}
+
+.div{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+margin:26px 0 18px;
+}
+
+.div i{
+width:46px;
+height:1px;
+background:var(--gold);
+}
+
+.div b{
+width:5px;
+height:5px;
+background:var(--gold);
+transform:rotate(45deg);
+}
+
+.dt{
+font:400 17px "Cormorant Garamond",serif;
+letter-spacing:.14em;
+}
+
+.vn{
+font-size:10.5px;
+letter-spacing:.3em;
+color:var(--soft);
+text-transform:uppercase;
+margin-top:8px;
+}
+
+.r{
+opacity:0;
+transform:translateY(8px);
+transition:opacity 1.3s ease,transform 1.3s ease;
+}
+
+.go .r{
+opacity:1;
+transform:none;
+}
+
+#tbl{
+width:100%;
+display:block;
+margin-top:auto;
+}
+
+/* countdown */
+
+.frame{
+border:1px solid var(--line);
+position:relative;
+padding:44px 10px 40px;
+margin:0 4px;
+background:rgba(248,239,218,.30);
+}
+
+.frame:before{
+content:"";
+position:absolute;
+inset:6px;
+border:1px solid var(--line);
+pointer-events:none;
+}
+
+.countdown-scene{
+position:relative;
+width:100%;
+max-width:430px;
+aspect-ratio:4 / 5;
+padding:0;
+margin:0 auto;
+overflow:hidden;
+background:#f5e8d0;
+}
+
+.countdown-art{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+}
+
+.countdown-bg{
+position:absolute;
+inset:0;
+display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.countdown-frame{
+position:absolute;
+inset:8% 12%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+margin:0;
+padding:20px 10px;
+border:0;
+background:transparent;
+}
+
+.countdown-frame:before{
+display:none;
+}
+
+.countdown-frame .lab{
+font-size:clamp(8px,2.3vw,11px);
+letter-spacing:.18em;
+}
+
+.countdown-frame .h2{
+font-size:clamp(23px,6vw,32px);
+margin:6px 0 2px;
+}
+
+.countdown-date{
+margin:4px 0;
+font:500 clamp(12px,3.5vw,18px) Cinzel,Georgia,serif;
+letter-spacing:.08em;
+}
+
+.countdown-time{
+margin:0;
+font:italic 400 clamp(18px,5vw,25px)/1.2 "Cormorant Garamond",Georgia,serif;
+color:var(--ink);
+}
+
+.countdown-frame .cd{
+width:100%;
+gap:4px;
+margin:16px 0 0;
+}
+
+.countdown-frame .cd div{
+border:1px solid rgba(126,94,55,.45);
+border-radius:7px;
+padding:7px 1px 5px;
+background:rgba(255,251,241,.56);
+}
+
+.countdown-frame .cd div:first-child{
+border:1px solid rgba(126,94,55,.45);
+}
+
+.countdown-frame .cd b{
+font-size:clamp(19px,5vw,29px);
+}
+
+.countdown-frame .cd span{
+font-size:clamp(6px,1.65vw,8px);
+letter-spacing:.08em;
+}
+
+.countdown-frame .dia{
+margin:12px auto 0;
+}
+
+.countdown-frame #spr{
+display:none;
+}
+
+.cd{
+display:flex;
+margin:24px 6px 0;
+}
+
+.cd div{
+flex:1;
+border-left:1px solid var(--line);
+padding:0 2px;
+}
+
+.cd div:first-child{border:0}
+
+.cd b{
+display:block;
+font:400 32px/1.1 "Cormorant Garamond",serif;
+}
+
+.cd span{
+font-size:8.5px;
+letter-spacing:.2em;
+color:var(--soft);
+text-transform:uppercase;
+}
+
+.dia{
+width:5px;
+height:5px;
+background:var(--gold);
+transform:rotate(45deg);
+margin:28px auto 0;
+opacity:.7;
+}
+
+#spr{
+position:absolute;
+right:-6px;
+bottom:-34px;
+width:90px;
+height:90px;
+}
+
+/* venue poster */
+
+.venue-poster-section{
+padding:0;
+}
+
+.venue-poster{
+position:relative;
+width:100%;
+max-width:430px;
+margin:0 auto;
+}
+
+.venue-poster img{
+display:block;
+width:100%;
+height:auto;
+}
+
+.venue-date-update{
+position:absolute;
+top:76.9%;
+left:15%;
+width:70%;
+height:7.9%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background-image:url("images/venue-ceremonies.jpeg");
+background-repeat:no-repeat;
+background-size:142.857% auto;
+background-position:center bottom;
+color:#805b42;
+pointer-events:none;
+}
+
+.venue-date-update p{
+margin:0;
+white-space:nowrap;
+}
+
+.venue-poster-date{
+font:400 clamp(12px,3.8vw,16px)/1.2 "Cormorant Garamond",Georgia,serif;
+}
+
+.venue-poster-time{
+margin-top:2px!important;
+font:400 clamp(26px,8vw,34px)/1.1 Cinzel,Georgia,serif;
+}
+
+.venue-hotspot{
+position:absolute;
+z-index:1;
+display:block;
+border-radius:3px;
+}
+
+.venue-hotspot:focus-visible{
+outline:3px solid #8b704c;
+outline-offset:2px;
+background:rgba(255,255,255,.18);
+}
+
+.venue-location-link{
+top:72.2%;
+left:18%;
+width:67%;
+height:4.5%;
+}
+
+.venue-map-link{
+top:85%;
+left:25%;
+width:17.5%;
+height:5%;
+}
+
+.venue-credit{
+position:absolute;
+z-index:3;
+right:3.5%;
+bottom:2%;
+margin:0;
+font:400 clamp(8px,2.4vw,11px)/1.25 Cinzel,Georgia,serif;
+letter-spacing:.04em;
+color:#805b42;
+white-space:nowrap;
+opacity:1;
+}
+
+.venue-credit.is-visible{
+opacity:1;
+transform:translateX(0);
+clip-path:inset(0 0 0 0);
+}
+
+.sr{will-change:opacity,transform}
+
+#spr{transform-origin:100% 100%}
+#tbl{will-change:transform}
+
+@media (prefers-reduced-motion:reduce){
+*{transition:none!important}
+}
+</style>
+</head>
+
+<body class="lock">
+
+<div id="env" role="button" tabindex="0" aria-label="Tap to Open invitation">
+<div class="bx">
+<video id="iv" src="IMG_0385.mp4" muted playsinline preload="auto"></video>
+<div class="lab">Tap to Open invitation</div>
+</div>
+</div>
+
+<audio id="music" src="wedding-music.mp3" preload="auto" loop></audio>
+
+<main id="pg">
+
+<div id="after-video" aria-hidden="true">
+<img src="images/after-envelope-invitation.jpeg?v=20261204" alt="Ali and Hanin wedding invitation">
+</div>
+
+<div class="lang">
+<span class="fl" id="fl"></span>
+<select id="lg" aria-label="Language">
+<option value="en">EN</option>
+<option value="it">IT</option>
+</select>
+</div>
+
+<section class="hero story-hero">
+
+<svg id="gar" viewBox="0 0 430 150" aria-hidden="true"></svg>
+
+<div id="ht" class="story-copy">
+<p class="story-line">IT STARTED ON</p>
+<p class="story-line story-line--date">31.08.2019</p>
+<p class="story-line story-line--space">2,670 DAYS LATER...</p>
+<p class="story-line story-line--space">THE STORY</p>
+<p class="story-line">IS STILL JUST BEGINNING.</p>
+<p class="story-line story-line--date story-line--space">22.12.2026</p>
+</div>
+
+<div class="story-art">
+<img src="images/our-story.jpeg" alt="Illustration of the couple as children in wedding outfits">
+</div>
+
+<svg id="tbl" viewBox="0 0 430 300" aria-hidden="true"></svg>
+
+</section>
+
+<section class="countdown-scene" aria-label="Wedding countdown">
+<div class="countdown-art">
+<img class="countdown-bg" src="images/countdown-arch.jpeg" alt="">
+<div class="frame countdown-frame">
+<p class="lab" data-k="spec">To the most special day<br>of our lives</p>
+<h2 class="h2" data-k="cdt">Countdown</h2>
+<p class="countdown-date">DECEMBER 22, 2026</p>
+<p class="countdown-time">8:00 PM</p>
+<div class="dia"></div>
+<div class="cd" role="timer" aria-label="Time remaining">
+<div><b id="d">--</b><span data-k="D">Days</span></div>
+<div><b id="h">--</b><span data-k="H">Hours</span></div>
+<div><b id="m">--</b><span data-k="M">Minutes</span></div>
+<div><b id="s">--</b><span data-k="S">Seconds</span></div>
+</div>
+<svg id="spr" viewBox="0 0 90 90" aria-hidden="true"></svg>
+</div>
+</div>
+</section>
+
+<section class="venue-poster-section" aria-label="Hayat Banquet Halls">
+<div class="venue-poster">
+<img src="images/venue-ceremonies.jpeg" alt="The Ceremonies at Hayat Banquet Halls, Tuesday, December 22, 2026 at 8 PM">
+<div class="venue-date-update" aria-hidden="true">
+<p class="venue-poster-date">Tuesday, December 22, 2026</p>
+<p class="venue-poster-time">8 pm</p>
+</div>
+<p class="venue-credit">𝑩𝒚 𝑬𝑵𝑮 𝒁𝒆𝒚𝒂𝒅 𝒌𝒉𝒂𝒇𝒂𝒈𝒂</p>
+<a class="venue-hotspot venue-location-link" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Syg3Rs1BN2PVGdQ89" aria-label="View Hayat Banquet Halls in Google Maps"></a>
+<a class="venue-hotspot venue-map-link" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Syg3Rs1BN2PVGdQ89" aria-label="Open the map to Hayat Banquet Halls"></a>
+</div>
+</section>
+
+</main>
+
+<script>
+(function(){
+
+var NS='http://www.w3.org/2000/svg',
+$=function(i){return document.getElementById(i)};
+
+var venueCredit=document.querySelector('.venue-credit');
+
+if(venueCredit&&'IntersectionObserver' in window){
+var creditObserver=new IntersectionObserver(function(entries){
+entries.forEach(function(entry){
+if(entry.isIntersecting){
+entry.target.classList.add('is-visible');
+creditObserver.unobserve(entry.target);
+}
+});
+},{threshold:.55});
+creditObserver.observe(venueCredit);
+}else if(venueCredit){
+venueCredit.classList.add('is-visible');
+}
+
+if(venueCredit){
+function revealVenueCredit(){
+var rect=venueCredit.getBoundingClientRect();
+if(rect.top<innerHeight*.92&&rect.bottom>0){
+venueCredit.classList.add('is-visible');
+removeEventListener('scroll',revealVenueCredit);
+}
+}
+addEventListener('scroll',revealVenueCredit,{passive:true});
+addEventListener('resize',revealVenueCredit);
+revealVenueCredit();
+}
+
+/* seeded random */
+
+var sd=7;
+
+function R(){
+sd=(sd*9301+49297)%233280;
+return sd/233280;
+}
+
+function leaf(g,x,y,s,rot,fill){
+
+var e=document.createElementNS(NS,'g');
+
+e.setAttribute('transform','translate('+x+' '+y+') rotate('+rot+') scale('+s+')');
+
+e.innerHTML='<path d="M0 0C10-12 28-12 38 0C28 12 10 12 0 0Z" fill="'+fill+'" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M0 0C10-12 28-12 38 0C28 12 10 12 0 0Z" fill="'+fill+'"/><path d="M2 0H34" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/>';
+
+g.appendChild(e);
+}
+
+var G=['#7fa85a','#5f8d43','#98bb74','#4a7a38','#a8c986'];
+
+var gar=$('gar');
+
+function cluster(cx,n,spread,dir){
+
+for(var i=0;i<n;i++){
+
+var x=cx+(R()-.5)*spread;
+var y=6+R()*(i>n*.6?58:34);
+
+leaf(gar,x,y,.55+R()*.6,60+R()*60+(dir||0),G[(R()*5)|0]);
+
+}
+}
+
+cluster(30,13,90,-20);
+cluster(110,10,90,0);
+cluster(330,12,100,20);
+cluster(405,11,70,30);
+cluster(215,9,100,0);
+
+for(var i=0;i<14;i++){
+
+var c=document.createElementNS(NS,'circle');
+
+c.setAttribute('cx',60+R()*310);
+c.setAttribute('cy',8+R()*30);
+c.setAttribute('r',3+R()*3);
+c.setAttribute('fill','#f6f2e8');
+c.setAttribute('opacity','.85');
+
+gar.appendChild(c);
+}
+
+var spr=$('spr');
+
+leaf(spr,6,80,1.1,-60,G[1]);
+leaf(spr,22,66,.9,-30,G[2]);
+leaf(spr,36,52,.85,-70,G[0]);
+leaf(spr,50,40,.75,-20,G[3]);
+leaf(spr,62,24,.7,-65,G[2]);
+leaf(spr,30,74,.7,10,G[4]);
+leaf(spr,52,58,.6,10,G[1]);
+
+var sp=document.createElementNS(NS,'path');
+
+sp.setAttribute('d','M4 84C30 70 50 50 70 14');
+sp.setAttribute('stroke','#7a6a3a');
+sp.setAttribute('fill','none');
+sp.setAttribute('stroke-width','1.2');
+
+spr.insertBefore(sp,spr.firstChild);
+
+/* reception table illustration */
+
+var t=$('tbl'),
+h='<defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b78752"/><stop offset="1" stop-color="#8b5f35"/></linearGradient></defs>';
+
+function chair(x,y,s,o){
+
+return '<g transform="translate('+x+' '+y+') scale('+s+')" opacity="'+o+'"><ellipse cx="0" cy="0" rx="17" ry="26" fill="#f3e6cf" stroke="#b58652" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="11" ry="19" fill="none" stroke="#c9a273" stroke-width="1" stroke-dasharray="2 2"/><path d="M-14 24l-3 22M14 24l3 22" stroke="#b58652" stroke-width="3"/></g>';
+
+}
+
+for(var i=0;i<9;i++)h+=chair(8+i*50,34,.85,.95);
+
+h+='<path d="M0 92L430 72V168L0 214Z" fill="url(#wd)"/><path d="M0 214L430 168v14L0 232Z" fill="#6c4726"/><path d="M0 132L430 110v26L0 160Z" fill="#fff" opacity=".85"/><path d="M26 152c10 30 6 70 26 96l30-8c-14-30-6-60-8-98z" fill="#f4ecdf" stroke="#e1d5c0" stroke-width="1"/>';
+
+[55,190,330].forEach(function(x,k){
+
+h+='<g transform="translate('+x+' '+(124-k*9)+')"><path d="M-30 6C-18-16 18-16 30 6" fill="#9fbd7e"/>';
+
+for(var j=0;j<9;j++){
+
+h+='<circle cx="'+(-24+j*6)+'" cy="'+(-4-(j%3)*4)+'" r="'+(5+(j%2)*2)+'" fill="#fbf8ef" stroke="#e6e0d0" stroke-width=".6"/>';
+
+}
+
+h+='<rect x="-1.5" y="-26" width="3" height="18" fill="#f4eee0"/></g>';
+
+});
+
+for(var i=0;i<8;i++)h+=chair(30+i*54,262,1.35,1);
+
+t.innerHTML=h;
+
+t.style.maskImage=t.style.webkitMaskImage='linear-gradient(transparent,#000 30%)';
+
+/* envelope video */
+
+var env=$('env'),
+iv=$('iv'),
+music=$('music'),
+afterVideo=$('after-video'),
+pg=$('pg'),
+started=false,
+done=false,
+autoScrollTimer=0,
+autoScrollFrame=0,
+autoScrolling=false,
+autoScrollLast=0;
+
+function stopAutoScroll(){
+
+if(autoScrollTimer){
+clearTimeout(autoScrollTimer);
+autoScrollTimer=0;
+}
+
+if(autoScrollFrame){
+cancelAnimationFrame(autoScrollFrame);
+autoScrollFrame=0;
+}
+
+if(autoScrolling){
+autoScrolling=false;
+cur=tgt=scrollY;
+busy=false;
+}
+
+}
+
+function autoScrollStep(now){
+
+if(!autoScrolling)return;
+
+var maxScroll=document.documentElement.scrollHeight-innerHeight,
+elapsed=Math.min(now-autoScrollLast,100);
+
+autoScrollLast=now;
+
+var next=Math.min(maxScroll,scrollY+elapsed*.05);
+
+scrollTo(0,next);
+
+if(next>=maxScroll){
+stopAutoScroll();
+return;
+}
+
+autoScrollFrame=requestAnimationFrame(autoScrollStep);
+
+}
+
+function startAutoScroll(){
+
+if(rm)return;
+
+autoScrollTimer=setTimeout(function(){
+
+autoScrollTimer=0;
+scrollTo(0,0);
+autoScrolling=true;
+autoScrollLast=performance.now();
+autoScrollFrame=requestAnimationFrame(autoScrollStep);
+
+},300);
+
+}
+
+addEventListener('pointerdown',stopAutoScroll,{passive:true});
+addEventListener('touchstart',stopAutoScroll,{passive:true});
+addEventListener('wheel',stopAutoScroll,{capture:true,passive:true});
+
+addEventListener('keydown',function(e){
+if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key)!==-1)stopAutoScroll();
+},true);
+
+function reveal(){
+
+if(done)return;
+
+done=true;
+
+env.classList.add('open');
+pg.style.display='block';
+document.body.classList.remove('lock');
+
+afterVideo.classList.add('show');
+afterVideo.setAttribute('aria-hidden','false');
+
+}
+
+function start(){
+
+if(started)return;
+
+started=true;
+
+env.classList.add('play');
+
+var musicPlayback=music.play();
+if(musicPlayback&&musicPlayback.catch)musicPlayback.catch(function(error){
+console.error('Unable to play wedding music:',error);
+});
+
+iv.currentTime=0;
+
+var pr=iv.play();
+
+if(pr&&pr.catch)pr.catch(function(){});
+
+}
+
+iv.addEventListener('ended',reveal);
+
+env.addEventListener('click',start);
+
+env.addEventListener('keydown',function(e){
+
+if(e.key==='Enter'||e.key===' '){
+
+e.preventDefault();
+
+start();
+
+}
+
+});
+
+/* countdown */
+
+var target=new Date('2026-12-22T20:00:00+02:00').getTime();
+
+function p(x){
+return String(x).padStart(2,'0');
+}
+
+function tick(){
+
+var s=Math.max(0,Math.floor((target-Date.now())/1000));
+
+$('d').textContent=Math.floor(s/86400);
+$('h').textContent=p(Math.floor(s%86400/3600));
+$('m').textContent=p(Math.floor(s%3600/60));
+$('s').textContent=p(s%60);
+
+}
+
+tick();
+
+setInterval(tick,1000);
+
+/* scroll motion */
+
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,
+vh=innerHeight,
+
+sr=[].slice.call(document.querySelectorAll('.frame,section:not(.hero)>.lab,section:not(.hero)>h2,section:not(.hero)>h3')),
+
+sp=$('spr'),
+fr=document.querySelector('.frame');
+
+function cl(x){
+return x<0?0:x>1?1:x;
+}
+
+sr.forEach(function(e){
+e.classList.add('sr');
+});
+
+var storyCopy=$('ht');
+
+if(storyCopy&&'IntersectionObserver' in window){
+var storyObserver=new IntersectionObserver(function(entries,observer){
+entries.forEach(function(entry){
+if(entry.isIntersecting){
+storyCopy.classList.add('is-visible');
+observer.disconnect();
+}
+});
+},{threshold:.2});
+storyObserver.observe(storyCopy);
+}else if(storyCopy){
+storyCopy.classList.add('is-visible');
+}
+
+function measure(){
+
+vh=innerHeight;
+
+sr.forEach(function(e){
+
+e.style.transform='none';
+
+e._t=e.getBoundingClientRect().top+scrollY;
+
+});
+
+}
+
+var cur=scrollY,
+tgt=scrollY,
+busy=false,
+fine=matchMedia('(pointer:fine)').matches&&!rm;
+
+function lim(v){
+
+return Math.max(0,Math.min(v,document.documentElement.scrollHeight-innerHeight));
+
+}
+
+if(fine){
+
+addEventListener('wheel',function(e){
+
+if(e.ctrlKey)return;
+
+e.preventDefault();
+
+if(!done)return;
+
+tgt=lim(tgt+e.deltaY);
+
+busy=true;
+
+},{passive:false});
+
+addEventListener('scroll',function(){
+
+if(!busy)cur=tgt=scrollY;
+
+});
+
+}
+
+function loop(){
+
+if(busy){
+
+cur+=(tgt-cur)*.085;
+
+if(Math.abs(tgt-cur)<.5){
+
+cur=tgt;
+
+busy=false;
+
+}
+
+scrollTo(0,cur);
+
+}
+
+var y=scrollY;
+
+$('tbl').style.transform='translate3d(0,'+(-y*.1).toFixed(1)+'px,0)';
+
+sr.forEach(function(e){
+
+var top=e._t-y,
+q=cl((vh*.97-top)/(vh*.3)),
+d=+e.dataset.y||30;
+
+e.style.opacity=q;
+
+e.style.transform='translate3d(0,'+((1-q)*d).toFixed(1)+'px,0)';
+
+e._q=q;
+
+});
+
+var f=fr._q||0;
+
+sp.style.transform='scale('+(.5+.5*f)+') rotate('+((1-f)*-12)+'deg)';
+
+requestAnimationFrame(loop);
+
+}
+
+if(rm){
+
+sr.forEach(function(e){
+e.style.opacity=1;
+});
+
+}else{
+
+measure();
+
+addEventListener('resize',measure);
+
+addEventListener('load',measure);
+
+if(document.fonts&&document.fonts.ready)
+document.fonts.ready.then(measure);
+
+requestAnimationFrame(loop);
+
+}
+
+/* language */
+
+var T={
+
+it:{
+
+tap:'Tocca il sigillo per aprire',
+
+inv:'Vi invitano con gioia<br>al loro matrimonio',
+
+spec:'Al giorno più speciale<br>della nostra vita',
+
+cdt:'Conto alla rovescia',
+
+D:'Giorni',
+H:'Ore',
+M:'Minuti',
+S:'Secondi',
+
+}
+
+};
+
+var EN={};
+
+document.querySelectorAll('[data-k]').forEach(function(e){
+
+EN[e.dataset.k]=EN[e.dataset.k]||e.innerHTML;
+
+});
+
+$('lg').addEventListener('change',function(){
+
+var l=this.value;
+
+document.documentElement.lang=l;
+
+$('fl').className='fl'+(l==='it'?' it':'');
+
+document.querySelectorAll('[data-k]').forEach(function(e){
+
+var k=e.dataset.k;
+
+e.innerHTML=(l==='it'&&T.it[k])?T.it[k]:EN[k];
+
+});
+
+});
+
+})();
+</script>
+
+</body>
+</html>
